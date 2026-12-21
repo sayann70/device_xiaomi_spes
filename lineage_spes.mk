@@ -29,6 +29,11 @@ TARGET_BOOT_ANIMATION_RES := 1080
 # Disable EPPE
 TARGET_DISABLE_EPPE := true
 
+# Lunaris-AOSP
+WITH_GMS := true
+USE_REALITY_ENGINE := true
+SURFACE_FLINGER_BOOST := true
+
 # Overlay
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-lineage
 
