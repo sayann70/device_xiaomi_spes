@@ -14,6 +14,16 @@ $(call inherit-product, device/xiaomi/spes/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+# GMS Core is shipped in an EROFS-backed APEX, which our kernel cannot mount.
+# Drop that APEX and install the extracted GMS Core APK and its configs directly.
+PRODUCT_PACKAGES := $(filter-out %gmssystem%,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES += \
+    PrebuiltGmsCoreVic
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/gms/privapp_allowlist_com.google.android.gmssystem.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp_allowlist_com.google.android.gmssystem.xml \
+    $(LOCAL_PATH)/gms/preinstalled_packages_com.google.android.gmssystem.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/preinstalled_packages_com.google.android.gmssystem.xml
+
 # Product Specifics
 PRODUCT_NAME := lineage_spes
 PRODUCT_DEVICE := spes

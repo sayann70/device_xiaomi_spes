@@ -1,0 +1,15 @@
+// GMS Core extracted from com.google.android.gmssystem.prodvic.apex.
+// The APEX payload is EROFS, which this kernel does not support, so install
+// the APK directly as a privileged product app instead.
+android_app_import {
+    name: "PrebuiltGmsCoreVic",
+    apk: "PrebuiltGmsCoreVic.apk",
+    filename: "PrebuiltGmsCoreVic.apk",
+    preprocessed: true,
+    presigned: true,
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
