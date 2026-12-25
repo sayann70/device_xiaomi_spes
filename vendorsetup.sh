@@ -59,5 +59,20 @@ if [ -f "$TELEPHONY_PATCH" ]; then
     fi
 fi
 
+# Disable old EROFS gmssystem APEX build files; GMS Core is installed directly
+# as PrebuiltGmsCoreVic from gms/Android.bp instead of a prebuilt APEX.
+if [ -d vendor/gms/apex ]; then
+    echo -e "${color}Disabling old vendor/gms/apex build files${end}"
+    for f in \
+        vendor/gms/apex/Android.bp \
+        vendor/gms/apex/apps/Android.bp \
+        vendor/gms/apex/apps/AndroidManifest.xml
+    do
+        if [ -f "$f" ]; then
+            mv -f "$f" "$f.disabled"
+        fi
+    done
+fi
+
 # Rename conflicting qti_kernel_headers in source
 sed -i 's/"qti_kernel_headers"/"qti_kernel_headers_old"/g' vendor/lineage/build/soong/Android.bp
