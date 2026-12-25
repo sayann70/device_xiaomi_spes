@@ -76,5 +76,12 @@ if [ -d vendor/gms/apex ]; then
     done
 fi
 
+# Fetch GMS Core APK from Git LFS if only the pointer file is checked out
+apk=device/xiaomi/spes/gms/PrebuiltGmsCoreVic.apk
+if head -c 100 "$apk" | grep -q git-lfs; then
+    git -C device/xiaomi/spes lfs pull "$(git -C device/xiaomi/spes remote | head -n1)" \
+        || echo "spes: WARNING - LFS pull failed for GmsCore APK" >&2
+fi
+
 # Rename conflicting qti_kernel_headers in source
 sed -i 's/"qti_kernel_headers"/"qti_kernel_headers_old"/g' vendor/lineage/build/soong/Android.bp
