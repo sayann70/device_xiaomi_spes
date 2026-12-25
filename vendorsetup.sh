@@ -46,13 +46,15 @@ else
 fi
 
 # Apply frameworks/opt/telephony patch for QtiTelephonyComponentFactory injection
-TELEPHONY_PATCH="device/xiaomi/spes/patchs/0001-TelephonyComponentFactory-Change-InjectedComponents-.patch"
+TELEPHONY_PATCH="$PWD/device/xiaomi/spes/patchs/0001-TelephonyComponentFactory-Change-InjectedComponents-.patch"
 if [ -f "$TELEPHONY_PATCH" ]; then
-    if git -C frameworks/opt/telephony apply --reverse --check "../../../../$TELEPHONY_PATCH" >/dev/null 2>&1; then
+    if git -C frameworks/opt/telephony apply --reverse --check "$TELEPHONY_PATCH" >/dev/null 2>&1; then
         echo "spes: frameworks/opt/telephony patch already applied"
-    elif git -C frameworks/opt/telephony apply --check "../../../../$TELEPHONY_PATCH" >/dev/null 2>&1; then
-        git -C frameworks/opt/telephony am "$PWD/$TELEPHONY_PATCH" 2>/dev/null || \
-            git -C frameworks/opt/telephony apply "$PWD/$TELEPHONY_PATCH"
+    elif git -C frameworks/opt/telephony apply --check "$TELEPHONY_PATCH"; then
+        git -C frameworks/opt/telephony am "$TELEPHONY_PATCH" || {
+            git -C frameworks/opt/telephony am --abort
+            git -C frameworks/opt/telephony apply "$TELEPHONY_PATCH"
+        }
         echo "spes: Applied frameworks/opt/telephony patch"
     else
         echo "spes: WARNING - Failed to apply $TELEPHONY_PATCH"
